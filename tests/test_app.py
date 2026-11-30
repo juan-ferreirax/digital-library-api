@@ -1,5 +1,6 @@
-from fastapi.testclient import TestClient
 from http import HTTPStatus
+
+from fastapi.testclient import TestClient
 
 from fastapi_zero.app import app
 
@@ -11,8 +12,16 @@ def test_read_root_return():
     - A: Act     - Executa o app (o SUT - System Under Test)
     - A: Assert  - Garanta que A é A
     """
-    client = TestClient(app) # Arrange
-    response = client.get("/") # Act
+    client = TestClient(app)  # Arrange
+    response = client.get("/")  # Act
 
-    assert response.json() == {"message": "Olá mundo!"} # Assert
+    assert response.json() == {"message": "Olá mundo!"}  # Assert
+    assert response.status_code == HTTPStatus.OK
+
+
+def test_hello_world_return():
+    client = TestClient(app)
+    response = client.get("/hello")
+
+    assert response.text == """<h1>Hello World</h1>"""
     assert response.status_code == HTTPStatus.OK
