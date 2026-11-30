@@ -23,5 +23,5 @@ def test_hello_world_return():
     client = TestClient(app)
     response = client.get("/hello")
 
-    assert response.text == """<h1>Hello World</h1>"""
+    assert """<h1>Hello World!</h1>""" in response.text
     assert response.status_code == HTTPStatus.OK

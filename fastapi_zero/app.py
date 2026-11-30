@@ -16,4 +16,13 @@ def read_root():
 
 @app.get("/hello", status_code=HTTPStatus.OK, response_class=HTMLResponse)
 def hello_world():
-    return """<h1>Hello World</h1>"""
+    return """
+    <html>
+        <head>
+            <title>Olá Mundo</title>
+        </head>
+        <body>
+            <h1>Hello World!</h1>
+        </body>
+    </html>
+    """
