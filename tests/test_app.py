@@ -55,6 +55,24 @@ def test_read_users(client):
     }
 
 
+def test_read_user(client):
+    response = client.get("/users/1")
+
+    assert response.status_code == HTTPStatus.OK
+    assert response.json() == {
+        "id": 1,
+        "username": "Bob",
+        "email": "bob@example.com",
+    }
+
+
+def test_user_not_found(client):
+    response = client.get("/users/2")
+
+    assert response.status_code == HTTPStatus.NOT_FOUND
+    assert response.json() == {"detail": "User not found!"}
+
+
 def test_update_user(client):
     response = client.put(
         "/users/1",
@@ -72,6 +90,19 @@ def test_update_user(client):
     }
 
 
+def test_not_found_user_to_update(client):
+    response = client.put(
+        "/users/2",
+        json={
+            "username": "Allison",
+            "email": "allison@example.com",
+            "password": "secret",
+        },
+    )
+    assert response.status_code == HTTPStatus.NOT_FOUND
+    assert response.json() == {"detail": "User not found!"}
+
+
 def teste_delete_user(client):
     response = client.delete("/users/1")
     assert response.status_code == HTTPStatus.OK
@@ -80,3 +111,9 @@ def teste_delete_user(client):
         "username": "Allison",
         "email": "allison@example.com",
     }
+
+
+def teste_user_not_found_to_delete(client):
+    response = client.delete("/users/2")
+    assert response.status_code == HTTPStatus.NOT_FOUND
+    assert response.json() == {"detail": "User not found!"}
